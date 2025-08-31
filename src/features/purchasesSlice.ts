@@ -1,6 +1,7 @@
 import type {PayloadAction} from '@reduxjs/toolkit';
-import {createSlice} from '@reduxjs/toolkit';
+import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
 import type {RootState} from '../stores/store.ts';
+import {handlePurchase} from '../api/courseAPI';
 
 interface PurchasesState {
     purchasedCourseIds: number[];
@@ -9,6 +10,18 @@ interface PurchasesState {
 const initialState: PurchasesState = {
     purchasedCourseIds: [],
 };
+
+export const purchaseCourse = createAsyncThunk(
+    'purchases/purchaseCourse',
+    async (courseId: number, {rejectWithValue}) => {
+        try {
+            await handlePurchase();
+            return courseId;
+        } catch (error: any) {
+            return rejectWithValue(error.message);
+        }
+    }
+);
 
 export const purchasesSlice = createSlice({
     name: 'purchases',
