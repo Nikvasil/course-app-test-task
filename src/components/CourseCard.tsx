@@ -1,19 +1,13 @@
 import React from "react";
-
-interface Course {
-    id: number;
-    name: string;
-    description: string;
-    videoURL: string;
-    price: number;
-}
+import type {Course} from "../types";
 
 interface CourseProps {
-    course : Course
+    course: Course;
+    onSelect: () => void;
 }
 
-export const CourseCard: React.FC<CourseProps> = ({course}) => {
-    return <article key={course.id}>
+export const CourseCard: React.FC<CourseProps> = ({course, onSelect}) => {
+    return <article onClick={onSelect}>
         <h2>{course.name}</h2>
         <p>{course.description}</p>
         <p>Price: {course.price}</p>

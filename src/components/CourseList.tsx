@@ -1,37 +1,59 @@
 import React, {useEffect, useState} from "react";
 import {fetchCourses} from "../api/courseAPI.ts";
 import {CourseCard} from "./CourseCard.tsx";
-
-interface Course {
-    id: number;
-    name: string;
-    description: string;
-    videoURL: string;
-    price: number;
-}
+import type {Course} from "../types";
+import {VideoModal} from "./VideoModal.tsx";
 
 export const CourseList: React.FC = () => {
     const [courses, setCourses] = useState<Course[]>([]);
+    const [selected, setSelected] = useState<Course | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
 
     useEffect(() => {
+        // Boolean flag for a cleanup function.
+        let isMounted = true;
+
         setLoading(true);
         setError(null);
 
         fetchCourses()
-            .then((res) => setCourses(res))
-            .catch((err) => setError(err))
-            .finally(() => setLoading(false));
+            .then((res) => {
+                if (isMounted) {
+                    setCourses(res);
+                }
+            })
+            .catch((err) => {
+                if (isMounted) {
+                    setError(err);
+                }
+            })
+            .finally(() => {
+                if (isMounted) {
+                    setLoading(false);
+                }
+            });
+
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     return <>
         {loading && <h2> Loading... </h2>}
         {error && <h2>{error.message}</h2>}
-        {courses && courses.length > 0 &&
+        {!selected && courses && courses.length > 0 &&
             courses.map(course =>
-                <CourseCard course={course}></CourseCard>
+                <CourseCard
+                    course={course}
+                    key={course.id}
+                    onSelect={() => setSelected(course)}
+                />
             )
         }
+        {selected && <VideoModal
+            selected={selected}
+            onClose={() => setSelected(null)}
+        ></VideoModal>}
     </>
 }
