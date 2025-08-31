@@ -15,13 +15,12 @@ const COURSES: Course[] = [
     {id: 6, name: "Course 6", description: "This is a Course 6", videoURL:"", price: 600},
 ]
 
-export const fetchCourses = async () => {
+export const fetchCourses = async (): Promise<Course[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             // Imitation of success/unsuccessful fetching.
-            const rng = Math.round(Math.random());
-            if (rng) resolve(COURSES);
-            reject(COURSES);
+            if (Math.random() > 0.5) reject(new Error("Error fetching courses"));
+            resolve(COURSES);
         }, 1000);
     });
 
