@@ -45,8 +45,8 @@ export const CourseList: React.FC = () => {
 
     return <>
         {loading && <h2> Loading... </h2>}
-        {error && <h2>{error.message}</h2>}
-        {purchaseError && <h2>{purchaseError}</h2>}
+        {error && <h2 style={{color: 'red'}}>{error.message}</h2>}
+        {purchaseError && <h2 style={{color: 'red'}}>{purchaseError}</h2>}
         {!selected && courses && courses.length > 0 &&
             courses.map(course =>
                 <CourseCard
