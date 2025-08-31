@@ -19,7 +19,7 @@ export const fetchCourses = async (): Promise<Course[]> => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             // Imitation of success/unsuccessful fetching.
-            if (Math.random() > 0.5) {
+            if (Math.random() > 0.7) {
                 reject(new Error("Error fetching courses"));
             } else {
                 resolve(COURSES);

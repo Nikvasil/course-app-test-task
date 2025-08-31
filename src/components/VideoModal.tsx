@@ -1,5 +1,5 @@
 import React from "react";
-import type {Course} from "../types";
+import type {Course} from "../types/types.ts";
 
 interface CourseProps {
     selected: Course;

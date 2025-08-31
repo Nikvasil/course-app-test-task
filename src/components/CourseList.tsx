@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import {fetchCourses} from "../api/courseAPI.ts";
 import {CourseCard} from "./CourseCard.tsx";
-import type {Course} from "../types";
+import type {Course} from "../types/types.ts";
 import {VideoModal} from "./VideoModal.tsx";
 
 export const CourseList: React.FC = () => {
