@@ -1,9 +1,11 @@
 import {configureStore} from '@reduxjs/toolkit';
 import purchasesReducer from '../features/purchasesSlice.ts';
+import authReducer from '../features/authSlice';
 
 export const store = configureStore({
     reducer: {
         purchases: purchasesReducer,
+        auth: authReducer,
     }
 });
 

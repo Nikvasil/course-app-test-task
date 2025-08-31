@@ -1,6 +1,6 @@
 import React from "react";
 import type {Course} from "../types/types.ts";
-import {useSelector, useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import type {AppDispatch} from "../stores/store.ts";
 import {purchaseCourse, selectPurchasedCourses, selectPurchaseStatus} from "../features/purchasesSlice.ts";
 
