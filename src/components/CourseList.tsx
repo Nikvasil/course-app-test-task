@@ -3,12 +3,16 @@ import {fetchCourses} from "../api/courseAPI.ts";
 import {CourseCard} from "./CourseCard.tsx";
 import type {Course} from "../types/types.ts";
 import {VideoModal} from "./VideoModal.tsx";
+import {useSelector} from 'react-redux';
+import {selectPurchaseError} from '../features/purchasesSlice';
 
 export const CourseList: React.FC = () => {
     const [courses, setCourses] = useState<Course[]>([]);
     const [selected, setSelected] = useState<Course | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
+
+    const purchaseError = useSelector(selectPurchaseError);
 
     useEffect(() => {
         // Boolean flag for a cleanup function.
@@ -42,6 +46,7 @@ export const CourseList: React.FC = () => {
     return <>
         {loading && <h2> Loading... </h2>}
         {error && <h2>{error.message}</h2>}
+        {purchaseError && <h2>{purchaseError}</h2>}
         {!selected && courses && courses.length > 0 &&
             courses.map(course =>
                 <CourseCard
