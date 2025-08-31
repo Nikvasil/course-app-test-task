@@ -3,11 +3,11 @@ import {CourseList} from './components/CourseList.tsx'
 
 function App() {
 
-  return (
-    <>
-      <CourseList></CourseList>
-    </>
-  )
+    return (
+        <>
+            <CourseList/>
+        </>
+    )
 }
 
 export default App
