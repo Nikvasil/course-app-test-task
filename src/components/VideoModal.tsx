@@ -8,7 +8,7 @@ interface CourseProps {
 
 export const VideoModal: React.FC<CourseProps> = ({selected, onClose}) => {
     return <>
-        <button onClick={onClose}> ✖ </button>
+        <button onClick={onClose}> Hide video </button>
         <video controls={true} autoPlay={true} src={selected.videoURL}/>
     </>
 }

@@ -6,6 +6,21 @@ import {VideoModal} from "./VideoModal.tsx";
 import {useSelector} from 'react-redux';
 import {selectPurchaseError} from '../features/purchasesSlice';
 
+const listContainerStyle: React.CSSProperties = {
+    display: 'flex',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: '24px',
+    padding: '24px',
+    justifyContent: 'center',
+};
+
+const messageStyle: React.CSSProperties = {
+    width: '100%',
+    textAlign: 'center',
+    marginTop: '40px',
+};
+
 export const CourseList: React.FC = () => {
     const [courses, setCourses] = useState<Course[]>([]);
     const [selected, setSelected] = useState<Course | null>(null);
@@ -43,22 +58,23 @@ export const CourseList: React.FC = () => {
         };
     }, []);
 
-    return <>
-        {loading && <h2> Loading... </h2>}
-        {error && <h2 style={{color: 'red'}}>{error.message}</h2>}
-        {purchaseError && <h2 style={{color: 'red'}}>{purchaseError}</h2>}
-        {!selected && courses && courses.length > 0 &&
-            courses.map(course =>
+    return (
+        <section style={listContainerStyle}>
+            {loading && <h2 style={messageStyle}>Loading...</h2>}
+            {error && <h2 style={{...messageStyle, color: 'red'}}>{error.message}</h2>}
+            {purchaseError && <h2 style={{...messageStyle, color: 'red'}}>{purchaseError}</h2>}
+
+            {!loading && !error && courses.map(course =>
                 <CourseCard
                     course={course}
                     key={course.id}
                     onSelect={() => setSelected(course)}
                 />
-            )
-        }
-        {selected && <VideoModal
-            selected={selected}
-            onClose={() => setSelected(null)}
-        ></VideoModal>}
-    </>
+            )}
+            {selected && <VideoModal
+                selected={selected}
+                onClose={() => setSelected(null)}
+            ></VideoModal>}
+        </section>
+    );
 }
